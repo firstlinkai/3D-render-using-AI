@@ -1,0 +1,710 @@
+{
+  "name": "3D Render v2.0",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.piapi.ai/api/v1/task",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "7938df89a7064f2710595d5a2ade87b367c948f286a4a797575c0240fd5ffa77"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"model\": \"kling\",\n    \"task_type\": \"video_generation\",\n    \"input\": {\n        \"prompt\": \"A modern minimalist product slowly rotating 180 degrees from right to left on a white background, professional studio lighting, smooth camera motion, realistic high-quality video presentation. The product must always stay perfectly centered in the frame throughout the entire rotation and never exceed the border of the canvas. No shadows around, clean product showcase, cinematic look. The logo and any text must remain exactly the same and must never be altered, removed, blurred, or replaced. Frames should not repeat. Use generative fill to create missing in-between frames for smooth rotation.\",\n        \"negative_prompt\": \"blur, distortion, warped text, unreadable text, stretched text, bent text, smeared text, reflowed text, misaligned text, ghosting, artifacts, flicker, compression artifacts, inconsistent lighting, color shift, incorrect geometry, altered proportions, altered colors, texture loss, low resolution, noise, pixelation, jitter, frame skips, morphing artifacts, warping, glare, hotspots, overexposure, underexposure, shadow inconsistency, artificial reflections, text replacement, text alteration\",\n        \"duration\": 5,\n        \"elements\": [\n            {\n                \"image_url\": \"{{ $json.Image1 }}\"\n            },\n            {\n                \"image_url\": \"{{ $json.Image2 }}\"\n            },\n            {\n                \"image_url\": \"{{ $json.Image3 }}\"\n            },\n            {\n                \"image_url\": \"{{ $json.Image4 }}\"\n            }\n        ],\n        \"mode\": \"pro\",\n        \"aspect_ratio\": \"16:9\",\n        \"version\": \"1.6\"\n    },\n    \"config\": {\n        \"service_mode\": \"public\",\n        \"webhook_config\": {\n            \"endpoint\": \"\",\n            \"secret\": \"\"\n        }\n    }\n}\n",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2208,
+        304
+      ],
+      "id": "13f91b33-ec06-49f5-ab7f-68391f78761c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.piapi.ai/api/v1/task/{{ $json.data.task_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "7938df89a7064f2710595d5a2ade87b367c948f286a4a797575c0240fd5ffa77"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2592,
+        304
+      ],
+      "id": "faeb3cd7-fe21-4e6c-bacc-b6dd9bd479cb",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Photos",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Photo 1",
+              "fieldType": "file",
+              "acceptFileTypes": ".jpg, .png, jpeg"
+            },
+            {
+              "fieldLabel": "Photo 2",
+              "fieldType": "file",
+              "acceptFileTypes": ".jpg, .png, jpeg"
+            },
+            {
+              "fieldLabel": "Photo 3",
+              "fieldType": "file",
+              "acceptFileTypes": ".jpg, .png, jpeg"
+            },
+            {
+              "fieldLabel": "Photo 4",
+              "fieldType": "file",
+              "acceptFileTypes": ".jpg, .png, jpeg"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        336
+      ],
+      "id": "ed383649-3c37-4937-816e-8364090fec42",
+      "name": "On form submission",
+      "webhookId": "1c07f851-4efe-4e0e-9b41-ef1722066fdb"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.imgbb.com/1/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "9484327cac62e6f19b40f018ca9494ed"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "=Photo_1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1488,
+        64
+      ],
+      "id": "e16dea4c-63e3-4d0f-b200-2825d04fcfef",
+      "name": "Photo01 URL",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.imgbb.com/1/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "9484327cac62e6f19b40f018ca9494ed"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "=Photo_2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1488,
+        240
+      ],
+      "id": "d0f8a3ce-4707-4666-8b81-08541ab2d8ac",
+      "name": "Photo02 URL",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.imgbb.com/1/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "9484327cac62e6f19b40f018ca9494ed"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "=Photo_3"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1488,
+        432
+      ],
+      "id": "d3747b9b-f527-4d6f-b6e8-cf5778eff9bb",
+      "name": "Photo03 URL",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.imgbb.com/1/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "9484327cac62e6f19b40f018ca9494ed"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "=Photo_4"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1488,
+        608
+      ],
+      "id": "04b17280-6f98-4d97-a2a5-2c31df0631aa",
+      "name": "Photo04 URL",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        304
+      ],
+      "id": "0095b7ae-d225-48b5-8172-62dc97c11aee",
+      "name": "Wait4",
+      "webhookId": "24ae8c99-bdaa-4815-b18e-a732a4bdd897"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Email'] }}",
+        "subject": "=Video is Ready",
+        "message": "=<!DOCTYPE html>\n<html>\n  <body style=\"font-family: Arial, sans-serif; font-size: 16px; color: #333;\">\n    <p>Hi,</p>\n    \n    <p>Your Video has been generated and can be viewed at the link below:</p>\n    \n<a href= \"{{ $json.data.output.video_url }}\" target=\"_blank\" style=\"color: #1a73e8;\">Click Here</a>\n\n    </p>\n    \n    <p>Thank you,<br>DGTLBase</p>\n  </body>\n</html>\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3104,
+        192
+      ],
+      "id": "eff6d086-62fc-4819-a90b-6faa56e96f2e",
+      "name": "Send a message",
+      "webhookId": "fd3e8a7b-fbf8-48a5-9ed9-98ebad95fd2d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ftMJ19DZtqaMtMKR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d518d71a-c05f-40df-b614-d9fd50963ac7",
+              "name": "Image1",
+              "value": "={{ $json.data.image.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        64
+      ],
+      "id": "1235c34b-c9b5-432a-b35a-e6b025a0c078",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d518d71a-c05f-40df-b614-d9fd50963ac7",
+              "name": "Image2",
+              "value": "={{ $json.data.image.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        240
+      ],
+      "id": "2ad0b502-d3b6-4df5-9d36-35b668cafd2b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d518d71a-c05f-40df-b614-d9fd50963ac7",
+              "name": "Image3",
+              "value": "={{ $json.data.image.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        432
+      ],
+      "id": "624b2f8a-0147-4549-af52-079ec59bbe0d",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d518d71a-c05f-40df-b614-d9fd50963ac7",
+              "name": "Image4",
+              "value": "={{ $json.data.image.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        608
+      ],
+      "id": "a51f6d35-3576-4557-a51f-8be224d80ec9",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 4,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2000,
+        272
+      ],
+      "id": "0531b9db-41b9-458d-8bad-4d3ca20555bc",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.status }}",
+                    "rightValue": "completed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "14210037-3ac2-4d1e-94ed-394b37312ffb"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Complete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "07187859-f7dd-413f-82cc-64f48331a687",
+                    "leftValue": "={{ $json.data.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "647bfefa-1d79-45f2-bf85-70dca8da25a9",
+                    "leftValue": "={{ $json.data.status }}",
+                    "rightValue": "processing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Processing"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2784,
+        288
+      ],
+      "id": "db299283-c15a-47d5-9913-a14bca51f52b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Email'] }}",
+        "subject": "Video is Ready",
+        "message": "<!DOCTYPE html>\n<html>\n  <body style=\"font-family: Arial, sans-serif; font-size: 16px; color: #333;\">\n    <p>Hi,</p>\n    \n    <p>Video Generation has encountered and error, Please try again later</p>\n    \n        </p>\n    \n    <p>Thank you,<br>DGTLBase</p>\n  </body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3104,
+        400
+      ],
+      "id": "9b912216-1807-46bd-815b-511338ee0325",
+      "name": "Send a message1",
+      "webhookId": "fd3e8a7b-fbf8-48a5-9ed9-98ebad95fd2d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ftMJ19DZtqaMtMKR",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Photo01 URL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Photo02 URL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Photo04 URL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Photo03 URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo01 URL": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo02 URL": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo03 URL": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo04 URL": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bae937d9-752b-479f-85cb-cd36fc457b8a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "563081422b97a9613202fc9e330444d764a4b838aee8c810ae24b64e312e87c7"
+  },
+  "id": "uKolzcy1PYHQZE0y",
+  "tags": []
+}
